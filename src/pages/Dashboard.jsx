@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { fetchCurrentUser } from '../api/auth';
 import { CHALLENGES } from '../data/challenges';
 import styles from './Dashboard.module.css';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const API_ORIGIN = API_URL.replace(/\/api\/?$/, '');
 
 const ACTIVITY = [
   { text: <><b>Priya Nair</b> favorited your project <b>“Marble &amp; Low Light.”</b></>, time: '2 hours ago' },
@@ -20,7 +22,7 @@ const STATS = [
 
 function resolveCoverImage(url) {
   if (!url) return null;
-  return url.startsWith('http') ? url : `http://localhost:4000${url}`;
+  return url.startsWith('http') ? url : `${API_ORIGIN}${url}`;
 }
 
 export default function Dashboard() {
@@ -31,7 +33,7 @@ export default function Dashboard() {
 
   async function loadProjects() {
     try {
-      const res = await fetch('http://localhost:4000/api/projects?limit=6');
+      const res = await fetch(`${API_URL}/projects?limit=6`);
       const data = await res.json();
       setProjects(data.projects || []);
     } catch (err) {
@@ -58,7 +60,7 @@ export default function Dashboard() {
     try {
       const token = localStorage.getItem('exhibit_token');
 
-      const res = await fetch(`http://localhost:4000/api/projects/${projectId}`, {
+      const res = await fetch(`${API_URL}/projects/${projectId}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,

@@ -4,6 +4,7 @@ import { Search, Plus, Bell } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import UploadModal from './UploadModal';
 import styles from './Topbar.module.css';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
 export default function Topbar() {
   const { user } = useAuth();
@@ -56,8 +57,8 @@ export default function Topbar() {
     debounceRef.current = setTimeout(async () => {
       try {
         const res = await fetch(
-          `http://localhost:4000/api/search?q=${encodeURIComponent(query)}`
-        );
+  `${API_URL}/search?q=${encodeURIComponent(query)}`
+);
         const data = await res.json();
         setResults(data);
       } catch (err) {

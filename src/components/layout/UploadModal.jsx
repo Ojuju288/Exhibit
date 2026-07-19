@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { X, Upload as UploadIcon } from 'lucide-react';
 import styles from './UploadModal.module.css';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
 export default function UploadModal({ onClose, onUploaded }) {
   const [title, setTitle] = useState('');
@@ -42,7 +43,7 @@ export default function UploadModal({ onClose, onUploaded }) {
       formData.append('description', description.trim());
       formData.append('coverImage', file);
 
-      const res = await fetch('http://localhost:4000/api/projects', {
+      const res = await fetch(`${API_URL}/projects`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
