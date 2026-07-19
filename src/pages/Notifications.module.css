@@ -1,0 +1,105 @@
+.page {
+  padding: 4px 4px 40px;
+  max-width: 720px;
+}
+
+.head { margin-bottom: 24px; }
+.head h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 30px;
+  color: var(--color-text);
+}
+.unreadPill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-gold);
+  background: var(--color-gold-soft);
+  border: 1px solid rgba(201, 161, 92, 0.35);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.feed {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+  overflow: hidden;
+}
+
+.group { border-bottom: 1px solid var(--color-border-soft); }
+.group:last-child { border-bottom: none; }
+
+.groupLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  padding: 14px 20px 10px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--color-border-soft);
+}
+.row:first-of-type { border-top: none; }
+.row.unread { background: var(--color-gold-soft); }
+
+.iconWrap {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+.icon { width: 15px; height: 15px; }
+
+.type_like { color: var(--color-red); }
+.type_follow { color: var(--color-gold); }
+.type_comment { color: var(--color-blue); }
+.type_trophy { color: var(--color-gold); }
+.type_briefcase { color: var(--color-text-muted); }
+.type_at { color: var(--color-blue); }
+
+.text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  padding-top: 3px;
+}
+.text b { color: var(--color-text); font-weight: 500; }
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+.time {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-text-faint);
+  white-space: nowrap;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--color-gold);
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .right { flex-direction: column; align-items: flex-end; gap: 4px; }
+}

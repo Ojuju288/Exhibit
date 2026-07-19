@@ -1,0 +1,258 @@
+.page {
+  padding: 4px 4px 40px;
+}
+
+/* ---------- HEAD ---------- */
+.head, .detailHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.head h1, .detailHead h1 {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 34px;
+  color: var(--color-text);
+  cursor: default;
+}
+.detailHead h1 {
+  cursor: pointer;
+}
+.detailHead h1:hover {
+  color: var(--color-gold);
+}
+.head h1 em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+.sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--color-text-faint);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.newBtn {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--color-gold);
+  color: var(--color-bg);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: none;
+  white-space: nowrap;
+}
+
+.detailActions { display: flex; gap: 8px; }
+.ghostBtn, .dangerBtn {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text-muted);
+}
+.ghostBtn:hover { color: var(--color-text); border-color: var(--color-gold-dim); }
+.dangerBtn:hover { color: var(--color-red); border-color: var(--color-red); }
+
+.backBtn {
+  display: flex; align-items: center; gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-faint);
+  font-size: 13px;
+  padding: 0;
+  margin-bottom: 20px;
+}
+.backBtn:hover { color: var(--color-gold); }
+
+/* ---------- BOARD GRID ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+  overflow: hidden;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.card:hover { border-color: var(--color-gold-dim); transform: translateY(-2px); }
+
+.cardClick { cursor: pointer; }
+
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 150px;
+  gap: 1px;
+  background: var(--color-border-soft);
+}
+.coverCell {
+  background-color: var(--color-panel-raised);
+  background-size: cover;
+  background-position: center;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 14px 15px;
+  border-top: 1px solid var(--color-border-soft);
+}
+.cardFootText { cursor: pointer; min-width: 0; flex: 1; }
+.cardFootText h3 {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 15px;
+  color: var(--color-text);
+  margin: 0 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardFootText p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--color-text-faint);
+}
+
+.cardMenu {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.cardMenu button {
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text-faint);
+}
+.cardMenu button:hover { color: var(--color-gold); border-color: var(--color-gold-dim); }
+
+/* new collection inline card */
+.newCard {
+  border: 1px dashed var(--color-gold-dim);
+  border-radius: var(--radius-lg);
+  background: var(--color-gold-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 14px;
+}
+.newInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  text-align: center;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+.newInput::placeholder { color: var(--color-gold-dim); }
+
+.renameInputSmall {
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-gold-dim);
+  border-radius: 3px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  padding: 3px 6px;
+  width: 100%;
+}
+.renameInput {
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-gold-dim);
+  border-radius: 4px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 30px;
+  padding: 2px 8px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+}
+
+/* ---------- DETAIL: ITEM GRID ---------- */
+.itemGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.itemCard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+  overflow: hidden;
+}
+.itemThumb {
+  position: relative;
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+}
+.removeBtn {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(10, 10, 12, 0.65);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity .15s;
+}
+.itemCard:hover .removeBtn { opacity: 1; }
+.removeBtn:hover { background: var(--color-red); }
+
+.itemBody { padding: 12px 14px 14px; border-top: 1px solid var(--color-border-soft); }
+.itemBody h4 {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 14px;
+  color: var(--color-text);
+  margin: 0 0 3px;
+}
+.itemBody p { margin: 0; font-size: 11.5px; color: var(--color-text-faint); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+  .grid, .itemGrid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .grid, .itemGrid { grid-template-columns: repeat(2, 1fr); }
+  .head, .detailHead { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 480px) {
+  .grid, .itemGrid { grid-template-columns: 1fr; }
+}

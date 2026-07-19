@@ -1,0 +1,259 @@
+.page {
+  padding: 4px 4px 40px;
+}
+
+.head { margin-bottom: 24px; }
+.head h1 {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 30px;
+  color: var(--color-text);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---------- TAB NAV ---------- */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-right: 1px solid var(--color-border-soft);
+  padding-right: 20px;
+  position: sticky;
+  top: 20px;
+}
+.tab {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: none;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+}
+.tab:hover { background: var(--color-panel); color: var(--color-text); }
+.tabActive {
+  background: var(--color-panel-raised);
+  color: var(--color-text);
+  border-left: 2px solid var(--color-gold);
+  font-weight: 500;
+}
+
+/* ---------- CONTENT ---------- */
+.content { max-width: 560px; }
+
+.panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+  padding: 26px 28px;
+}
+.panel h2 {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 20px;
+  color: var(--color-text);
+  margin: 0 0 6px;
+}
+.panelSub {
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: var(--color-text-faint);
+}
+
+.subheading {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  margin: 26px 0 14px;
+}
+
+.divider {
+  border-top: 1px solid var(--color-border-soft);
+  margin: 24px 0 0;
+}
+
+/* ---------- FIELDS ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.fieldLabel {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+.fieldHint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-text-faint);
+  align-self: flex-end;
+}
+
+.input, .textarea {
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 13px;
+  color: var(--color-text);
+  font-size: 13.5px;
+  font-family: var(--font-body);
+  outline: none;
+  width: 100%;
+}
+.input:focus, .textarea:focus { border-color: var(--color-gold-dim); }
+.textarea { resize: vertical; line-height: 1.5; }
+
+.avatarRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-gold-dim), var(--color-gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 22px; color: var(--color-bg); font-weight: 600;
+}
+
+.ghostBtn {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text-muted);
+}
+.ghostBtn:hover { color: var(--color-text); border-color: var(--color-gold-dim); }
+
+/* ---------- TOGGLES ---------- */
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+.toggleRow:last-child { border-bottom: none; }
+.toggleLabel { font-size: 13.5px; color: var(--color-text); }
+.toggleHint { font-size: 11.5px; color: var(--color-text-faint); margin-top: 2px; }
+
+.toggle {
+  width: 38px; height: 22px;
+  border-radius: 11px;
+  border: 1px solid var(--color-border);
+  background: var(--color-panel-raised);
+  padding: 2px;
+  flex-shrink: 0;
+  position: relative;
+  transition: background .15s, border-color .15s;
+}
+.toggleThumb {
+  display: block;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--color-text-faint);
+  transition: transform .15s, background .15s;
+}
+.toggleOn {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+.toggleOn .toggleThumb {
+  background: var(--color-bg);
+  transform: translateX(16px);
+}
+
+/* ---------- DANGER ZONE ---------- */
+.dangerZone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+  padding: 16px 18px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.06);
+}
+.dangerTitle { font-size: 13.5px; color: var(--color-text); font-weight: 500; }
+.dangerHint { font-size: 11.5px; color: var(--color-text-faint); margin-top: 3px; max-width: 34ch; }
+.dangerBtn {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--color-red);
+  color: var(--color-red);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+}
+.dangerBtn:hover { background: var(--color-red); color: var(--color-bg); }
+
+.emptyInline {
+  font-size: 12.5px;
+  color: var(--color-text-faint);
+  padding: 8px 0;
+}
+
+/* ---------- SAVE BAR ---------- */
+.saveBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 18px;
+}
+.savedMsg {
+  font-size: 12.5px;
+  color: var(--color-green);
+  font-weight: 500;
+}
+.saveBtn {
+  background: var(--color-gold);
+  color: var(--color-bg);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 11px 22px;
+  border-radius: var(--radius-md);
+  border: none;
+}
+
+.errorBar {
+  background: rgba(220, 60, 60, 0.1);
+  border: 1px solid rgba(220, 60, 60, 0.4);
+  color: #e07070;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  .tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-soft);
+    padding-right: 0;
+    padding-bottom: 10px;
+    position: static;
+  }
+  .tab { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
+  .tabActive { border-left: none; border-bottom: 2px solid var(--color-gold); }
+}

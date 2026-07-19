@@ -1,0 +1,103 @@
+.page {
+  padding: var(--space-8) var(--space-6) var(--space-16);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-8) 0 var(--space-10);
+  margin-bottom: var(--space-6);
+}
+.heroText { max-width: 480px; }
+.headline {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: var(--space-4);
+}
+.headlineAccent { color: var(--color-blue); }
+.subhead {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-6);
+}
+.ctaRow { display: flex; gap: var(--space-3); margin-bottom: var(--space-5); }
+.ctaPrimary {
+  display: flex; align-items: center; gap: var(--space-2);
+  background: var(--color-blue); color: white; font-weight: 600;
+  font-size: 0.9rem; padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm); transition: background 0.15s ease;
+}
+.ctaPrimary:hover { background: var(--color-blue-hover); }
+.ctaSecondary {
+  background: var(--color-panel); border: 1px solid var(--color-border);
+  color: var(--color-text); font-weight: 600; font-size: 0.9rem;
+  padding: var(--space-3) var(--space-5); border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease;
+}
+.ctaSecondary:hover { border-color: var(--color-text-faint); }
+.joinedRow { display: flex; align-items: center; gap: var(--space-3); }
+.avatarStack { display: flex; }
+.avatarStack span {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--color-panel-raised); border: 2px solid var(--color-bg);
+  margin-left: -8px;
+}
+.avatarStack span:first-child { margin-left: 0; }
+.joinedText { font-size: 0.8rem; color: var(--color-text-muted); }
+.heroVisual {
+  position: relative; height: 360px; border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, var(--color-blue-soft), var(--color-panel) 60%);
+  border: 1px solid var(--color-border); overflow: hidden;
+}
+.heroVisualGlow {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.25), transparent 60%);
+}
+.trustedRow {
+  display: flex; align-items: center; gap: var(--space-8);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
+  margin-bottom: var(--space-10); flex-wrap: wrap;
+}
+.trustedLabel { font-size: 0.8rem; color: var(--color-text-faint); flex-shrink: 0; }
+.trustedLogo { font-size: 0.9rem; font-weight: 700; color: var(--color-text-faint); }
+.sectionHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+.sectionTitle { font-size: 1.4rem; font-weight: 700; }
+.viewAll {
+  font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted);
+  background: var(--color-panel); border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+}
+.pillRow { display: flex; gap: var(--space-2); margin-bottom: var(--space-6); flex-wrap: wrap; }
+.pill {
+  font-size: 0.82rem; font-weight: 600; color: var(--color-text-muted);
+  background: var(--color-panel); border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.pill:hover { color: var(--color-text); border-color: var(--color-text-faint); }
+.pillActive { background: var(--color-blue); border-color: var(--color-blue); color: white; }
+.pillActive:hover { color: white; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.grid > *:nth-child(1) { grid-row: span 2; }
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; }
+  .heroVisual { height: 280px; order: -1; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .grid > *:nth-child(1) { grid-row: span 1; }
+}
+@media (max-width: 640px) {
+  .page { padding: var(--space-5) var(--space-4) var(--space-10); }
+  .grid { grid-template-columns: 1fr; }
+  .ctaRow { flex-direction: column; }
+  .trustedRow { gap: var(--space-4); }
+}

@@ -1,0 +1,104 @@
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+  color: #f2f0eb;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #b8b3a8;
+  text-decoration: none;
+  font-size: 14px;
+}
+.back:hover { color: #f2f0eb; }
+
+.hero {
+  height: 340px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,12,0.1) 0%, rgba(10,10,12,0.9) 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c9a24b;
+  margin-bottom: 8px;
+}
+
+.heroOverlay h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 34px;
+  margin: 0;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 24px;
+  color: #b8b3a8;
+  font-size: 14px;
+}
+
+.prizeBox {
+  text-align: right;
+}
+.prizeAmount {
+  display: block;
+  font-size: 20px;
+  color: #f2f0eb;
+  font-weight: 600;
+}
+.prizeLabel {
+  font-size: 12px;
+  color: #8a8578;
+}
+
+.excerpt {
+  font-size: 19px;
+  line-height: 1.5;
+  color: #e4e1d8;
+  margin-bottom: 28px;
+}
+
+.body p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #cfccc2;
+  margin-bottom: 18px;
+  white-space: pre-line;
+}
+
+.ctaRow {
+  margin-top: 36px;
+}
+
+.btnPrimary {
+  background: #c9a24b;
+  color: #1a1815;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btnPrimary:hover { background: #d9b45f; }

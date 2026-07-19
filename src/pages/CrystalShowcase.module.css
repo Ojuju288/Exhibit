@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&display=swap');
+
+/* Exhibit crystal-scroll showcase */
+
+.page {
+  position: relative;
+  background: #0a0a0c;
+  color: #ece7dc;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.canvasFixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.scrollTrack {
+  position: relative;
+  z-index: 1;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2.5rem;
+}
+
+.navLogo {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  color: #ece7dc;
+}
+
+.navCta {
+  background: #c9a15c;
+  color: #0a0a0c;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.navCta:hover {
+  background: #8a744a;
+}
+
+.intro {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.introEyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5c5a56;
+  margin-bottom: 1rem;
+}
+
+.introTitle {
+  font-size: clamp(2.2rem, 5.5vw, 4.25rem);
+  font-weight: 400;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: 48rem;
+  margin-bottom: 1.25rem;
+  color: #ece7dc;
+}
+
+.introTitle span {
+  color: #c9a15c;
+}
+
+.introSub {
+  font-size: 1rem;
+  color: #9a968c;
+  max-width: 32rem;
+  line-height: 1.6;
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5c5a56;
+}
+
+.scrollCue svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  animation: bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+.station {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 4rem;
+}
+
+.station:nth-of-type(even) {
+  justify-content: flex-end;
+}
+
+.station:nth-of-type(odd) {
+  justify-content: flex-start;
+}
+
+.stationCard {
+  max-width: 26rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  pointer-events: none;
+}
+
+.stationCard.focused {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stationEyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9a15c;
+  margin-bottom: 0.75rem;
+}
+
+.stationTitle {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+  color: #ece7dc;
+}
+
+.stationDesigner {
+  font-size: 0.9rem;
+  color: #9a968c;
+}
+
+.closing {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  gap: 1.5rem;
+  background: transparent;
+}
+
+.closingTitle {
+  font-size: clamp(2.2rem, 5.5vw, 4.25rem);
+  font-weight: 400;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #ece7dc;
+}
+
+.closingSub {
+  color: #9a968c;
+  max-width: 30rem;
+  line-height: 1.6;
+}
+
+.closingCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #c9a15c;
+  color: #0a0a0c;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.closingCta:hover {
+  background: #8a744a;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    padding: 1rem 1.25rem;
+  }
+  .station {
+    padding: 0 1.5rem;
+    justify-content: center !important;
+  }
+  .stationCard {
+    max-width: 100%;
+    text-align: center;
+  }
+}

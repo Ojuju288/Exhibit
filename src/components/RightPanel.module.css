@@ -1,0 +1,32 @@
+.panel {
+  width: 280px;
+  flex-shrink: 0;
+  padding: var(--space-6) var(--space-5);
+  border-left: 1px solid var(--color-border-soft);
+  height: calc(100vh - 73px);
+  position: sticky;
+  top: 73px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.section { display: flex; flex-direction: column; gap: var(--space-4); }
+.sectionHeader { display: flex; align-items: center; justify-content: space-between; }
+.sectionTitle { font-size: 0.95rem; font-weight: 700; color: var(--color-text); margin: 0; }
+.viewAll { font-size: 0.78rem; font-weight: 600; color: var(--color-blue); background: transparent; border: none; cursor: pointer; padding: 0; }
+.creatorList { display: flex; flex-direction: column; gap: var(--space-3); }
+.creatorRow { display: flex; align-items: center; gap: var(--space-3); }
+.creatorRank { font-size: 0.78rem; font-weight: 600; color: var(--color-text-faint); width: 14px; flex-shrink: 0; }
+.creatorAvatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+.creatorInfo { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.creatorName { font-size: 0.82rem; font-weight: 600; color: var(--color-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.creatorHandle { font-size: 0.72rem; color: var(--color-text-faint); }
+.followBtn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-muted); font-size: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: border-color 0.15s, color 0.15s; }
+.followBtn:hover { border-color: var(--color-blue); color: var(--color-blue); }
+.tagGrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.tag { display: flex; align-items: center; gap: var(--space-2); background: var(--color-panel); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); }
+.tagDot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.tagLabel { font-size: 0.75rem; font-weight: 600; color: var(--color-text); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tagCount { font-size: 0.7rem; color: var(--color-text-faint); }
+@media (max-width: 1280px) { .panel { display: none; } }
