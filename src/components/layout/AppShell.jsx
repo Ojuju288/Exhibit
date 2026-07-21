@@ -36,6 +36,7 @@ const NAV_GROUPS = [
 
 export default function AppShell({ children }) {
   const [who, setWho] = useState({ name: '', title: '' });
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     async function loadUser() {
@@ -57,8 +58,16 @@ export default function AppShell({ children }) {
 
   return (
     <div className={styles.shell}>
+      {/* Overlay behind the mobile sidebar — tapping it closes the menu */}
+      {sidebarOpen && (
+        <div
+          className={styles.overlay}
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* SIDEBAR — persistent across every route rendered inside AppShell */}
-      <aside className={styles.sidebar}>
+      <aside className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ''}`}>
         <div className={styles.brand}>
           <span className={styles.mark} />
           <span className={styles.word}>Ex<em>hibit</em></span>
@@ -74,6 +83,7 @@ export default function AppShell({ children }) {
                 className={({ isActive }) =>
                   `${styles.navItem} ${isActive ? styles.active : ''}`
                 }
+                onClick={() => setSidebarOpen(false)}
               >
                 <Icon name={item.icon} className={styles.navIcon} />
                 {item.label}
@@ -96,7 +106,7 @@ export default function AppShell({ children }) {
 
       {/* MAIN COLUMN — topbar stays fixed, page content scrolls below it */}
       <div className={styles.main}>
-        <Topbar />
+        <Topbar onMenuClick={() => setSidebarOpen(true)} />
         <div className={styles.content}>{children}</div>
       </div>
     </div>

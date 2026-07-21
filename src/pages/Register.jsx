@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import styles from './AuthForm.module.css';
+import PasswordInput from '../components/PasswordInput';
 
 export default function Register() {
   const { register } = useAuth();
@@ -82,17 +83,16 @@ export default function Register() {
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label} htmlFor="password">Password</label>
-            <input
-              id="password"
-              className={styles.input}
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              minLength={8}
-              required
-            />
-          </div>
+  <label className={styles.label} htmlFor="password">Password</label>
+  <PasswordInput
+    id="password"
+    className={styles.input}
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    minLength={8}
+    required
+  />
+</div>
 
           <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Creating account…' : 'Create account'}

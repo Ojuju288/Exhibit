@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Plus, Bell } from 'lucide-react';
+import { Search, Plus, Bell, Menu } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import UploadModal from './UploadModal';
 import styles from './Topbar.module.css';
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
-export default function Topbar() {
+export default function Topbar({ onMenuClick }) {
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -57,8 +57,8 @@ export default function Topbar() {
     debounceRef.current = setTimeout(async () => {
       try {
         const res = await fetch(
-  `${API_URL}/search?q=${encodeURIComponent(query)}`
-);
+          `${API_URL}/search?q=${encodeURIComponent(query)}`
+        );
         const data = await res.json();
         setResults(data);
       } catch (err) {
@@ -86,6 +86,14 @@ export default function Topbar() {
 
   return (
     <header className={styles.topbar}>
+      <button
+        className={styles.menuButton}
+        onClick={onMenuClick}
+        aria-label="Open menu"
+      >
+        <Menu size={20} />
+      </button>
+
       <div className={styles.searchWrap} ref={wrapRef}>
         <Search size={16} className={styles.searchIcon} />
         <input
@@ -172,7 +180,7 @@ export default function Topbar() {
               onClick={() => setShowUploadModal(true)}
             >
               <Plus size={16} />
-              Upload
+              <span>Upload</span>
             </button>
             <button
   className={styles.iconButton}

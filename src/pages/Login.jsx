@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import styles from './AuthForm.module.css';
+import PasswordInput from '../components/PasswordInput';
 
 export default function Login() {
   const { login } = useAuth();
@@ -49,16 +50,15 @@ export default function Login() {
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label} htmlFor="password">Password</label>
-            <input
-              id="password"
-              className={styles.input}
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
+  <label className={styles.label} htmlFor="password">Password</label>
+  <PasswordInput
+    id="password"
+    className={styles.input}
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    required
+  />
+</div>
 
           <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Logging in…' : 'Log in'}
